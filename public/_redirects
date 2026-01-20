@@ -1,0 +1,7 @@
+# Allow direct access to HTML files
+/basicInputs.html 200
+/basicChatbot.html 200
+/index.html 200
+
+# Fallback to index.html for other routes (SPA routing)
+/* /index.html 200
