@@ -1,0 +1,228 @@
+:root {
+  /* 전체 톤: 연두색 기반 */
+  --bg: #c8f7b5;          /* 연두 배경 */
+  --card: #ffffff;        /* 챗 카드 배경 */
+  --card-border: rgba(0,0,0,0.08);
+
+  --text: #0f172a;        /* 기본 글씨(짙게) */
+  --muted: rgba(15, 23, 42, 0.65);
+
+  /* 말풍선 */
+  --bubble-user: #1f7a3a;      /* 사용자 말풍선(진녹) */
+  --bubble-user-text: #ffffff; /* 사용자 글씨(흰색) */
+  --bubble-bot: #f1f5f9;       /* 봇 말풍선(밝은 회색) */
+  --bubble-bot-text: #0f172a;  /* 봇 글씨(짙게) */
+
+  /* 입력창 */
+  --input-bg: #ffffff;
+  --input-border: rgba(0,0,0,0.12);
+
+  /* 버튼 */
+  --btn: #1f7a3a;
+  --btn-text: #ffffff;
+  --btn-disabled: rgba(31, 122, 58, 0.45);
+  --btn-hover: #165a2a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Apple SD Gothic Neo, "Noto Sans KR", sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sub {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.chat-card {
+  width: min(900px, 100%);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.message-list {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bot-message {
+  align-self: flex-start;
+}
+
+.user-message {
+  align-self: flex-end;
+}
+
+.message-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.55);
+  margin-bottom: 4px;
+  padding: 0 4px;
+}
+
+.message-content {
+  padding: 10px 14px;
+  border-radius: 12px;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.bot-message .message-content {
+  background: var(--bubble-bot);
+  color: var(--bubble-bot-text);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.user-message .message-content {
+  background: var(--bubble-user);
+  color: var(--bubble-user-text);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  align-items: center;
+  background: rgba(255,255,255,0.7);
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--btn);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: rgba(15, 23, 42, 0.45);
+}
+
+.button {
+  padding: 10px 20px;
+  background: var(--btn);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--btn-hover);
+}
+
+.button:disabled {
+  background: var(--btn-disabled);
+  cursor: not-allowed;
+}
+
+.loading {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: rgba(255,255,255,1);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 13px;
+  padding: 8px 12px;
+  background: #fee2e2;
+  border-radius: 8px;
+  margin-top: 4px;
+}
