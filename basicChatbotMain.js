@@ -5,10 +5,12 @@ const API_URL = 'https://api.openai.com/v1/chat/completions';
 const messageList = document.getElementById('messageList');
 const messageInput = document.getElementById('messageInput');
 const sendButton = document.getElementById('sendButton');
+const modelSelect = document.getElementById('modelSelect');
+const temperatureSelect = document.getElementById('temperatureSelect');
 
 // 대화 기록 저장
 let conversationHistory = [
-  { role: 'assistant', content: '안녕하세요! 무엇을 도와드릴까요?' }
+  { role: 'assistant', content: '안녕하세요! 저는 환경운동전문가입니다. 탄소 중립 실천과 환경 보호에 대해 무엇이든 물어보세요!' }
 ];
 
 // API 키 확인
@@ -74,15 +76,15 @@ async function sendMessage(userMessage) {
         'Authorization': `Bearer ${API_KEY}`
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model: modelSelect.value,
         messages: [
-          { role: 'system', content: 'You are a helpful assistant.' },
+          { role: 'system', content: '당신은 환경운동전문가로서 탄소 중립 실천에 대한 이야기를 한다. 모든 대화는 환경 보호에 최선을 다하는 관점에서 진행한다.' },
           ...conversationHistory.map(msg => ({
             role: msg.role === 'assistant' ? 'assistant' : 'user',
             content: msg.content
           }))
         ],
-        temperature: 0.7
+        temperature: parseFloat(temperatureSelect.value)
       })
     });
 

@@ -15,10 +15,44 @@
 
     <main class="main">
       <div class="chat-card">
+        <div class="settings-bar">
+          <div class="setting-item">
+            <label for="modelSelect">모델:</label>
+            <select id="modelSelect" class="select">
+              <optgroup label="🚀 GPT-5.2 계열 (최신 최고급)">
+                <option value="gpt-5.2" selected>gpt-5.2 - 최신 최고급 모델 (강력한 추론/코딩/대화 성능)</option>
+                <option value="gpt-5.2-pro">gpt-5.2 pro - 고급 추론/정확도 우선 버전</option>
+                <option value="gpt-5.2-mini">gpt-5.2 mini - 빠르고 비용 효율적인 경량 모델</option>
+                <option value="gpt-5.2-nano">gpt-5.2 nano - 빠르고 비용 효율적인 소형 모델</option>
+              </optgroup>
+              <optgroup label="💬 GPT-4.1 계열 (강력한 일반 목적/코딩·문서 처리)">
+                <option value="gpt-4.1">gpt-4.1 - 넓은 맥락·정밀한 응답에 강함</option>
+                <option value="gpt-4.1-mini">gpt-4.1 mini - 비용·속도 최적화된 경량 버전</option>
+                <option value="gpt-4.1-nano">gpt-4.1 nano - 비용·속도 최적화된 경량 버전</option>
+              </optgroup>
+              <optgroup label="⚡ 과거/호환성 또는 특수 목적 모델">
+                <option value="gpt-4o">gpt-4o - 이전 세대의 멀티모달 (텍스트·이미지/오디오 입력 지원)</option>
+                <option value="gpt-4o-mini">gpt-4o mini - 빠르고 가벼운 variant (텍스트 등)</option>
+                <option value="gpt-4o-nano">gpt-4o nano - 빠르고 가벼운 variant (텍스트 등)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="temperatureSelect">Temperature:</label>
+            <select id="temperatureSelect" class="select">
+              <option value="0.0">0.0 (정확함)</option>
+              <option value="0.3">0.3 (창의적 낮음)</option>
+              <option value="0.7" selected>0.7 (균형)</option>
+              <option value="1.0">1.0 (창의적 높음)</option>
+              <option value="1.5">1.5 (매우 창의적)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="message-list" id="messageList">
           <div class="message bot-message">
             <div class="message-title">Chatbot</div>
-            <div class="message-content">안녕하세요! 무엇을 도와드릴까요?</div>
+            <div class="message-content">안녕하세요! 저는 환경운동전문가입니다. 탄소 중립 실천과 환경 보호에 대해 무엇이든 물어보세요!</div>
           </div>
         </div>
 
